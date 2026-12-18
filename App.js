@@ -2,15 +2,31 @@
 // Etapa 1 (E29): a sua saudação e a meta do dia.
 // Etapa 2 (E30): estilos, a gota no topo e o seu BotaoCopo.
 // Etapa 3 (E31): os registros, o total, a lista e o Remover.
-import { Image, StyleSheet, Text, View } from 'react-native';
+
+import { FlatList, Image, StyleSheet, Text, View } from 'react-native';
 import Tela from './src/components/Tela';
 import BotaoCopo from './src/components/BotaoCopo';
 import Linha from './src/components/Linha';
+import ItemRegistro from './src/components/ItemRegistro';
+import ProgressoMeta from './src/components/ProgressoMeta';
+import ListaVazia from './src/components/ListaVazia';
 import { cores } from './src/tema';
-// Etapa 3 (E31): o import do useState, da FlatList, do ProgressoMeta, do ItemRegistro, da ListaVazia e do horaAgora
+import { useState } from 'react';
+import { horaAgora } from './src/hora';
 
 export default function App() {
-  // Etapa 3 (E31): o estado dos registros, as funções adicionarCopo e removerRegistro, e o total
+  const [registros, setRegistros] = useState([]);
+
+  function adicionarCopo(ml) {
+    const novo = { id: Date.now(), ml: ml, hora: horaAgora() };
+    setRegistros([novo, ...registros]);
+  }
+  const total = registros.reduce((soma, registro) => soma + registro.ml, 0);
+
+  function removerRegistro(id) {
+    const listaNova = registros.filter(registro => registro.id !== id);
+    setRegistros(listaNova);
+  }
 
   return (
     <Tela>
@@ -20,18 +36,23 @@ export default function App() {
         <Text style={estilos.saudacao}>Olá, Ana! Bora beber água hoje?</Text>
       </View>
 
-      <View> 
-        <Text>Meta do dia</Text>
-        <Text>2000 ml</Text>
-      </View>
-      
+      <ProgressoMeta total={total} meta={2000} />
+
       <Linha>
-        <BotaoCopo ml={200} />
-        <BotaoCopo ml={300} />
-        <BotaoCopo ml={500} />
+        <BotaoCopo ml={200} aoAdicionar={adicionarCopo} />
+        <BotaoCopo ml={300} aoAdicionar={adicionarCopo} />
+        <BotaoCopo ml={500} aoAdicionar={adicionarCopo} />
       </Linha>
 
-      {/* Etapa 3 (E31): o título "Registros de hoje" e a lista */}
+      <Text style={estilos.secao}>Registros de hoje</Text>
+      <FlatList
+        data={registros}
+        keyExtractor={(item) => String(item.id)}
+        renderItem={({ item }) => (
+          <ItemRegistro ml={item.ml} hora={item.hora} aoRemover={() => removerRegistro(item.id)} />
+        )}
+        ListEmptyComponent={<ListaVazia texto="Nenhum copo registrado hoje" />}
+      />
     </Tela>
   );
 }
@@ -52,4 +73,11 @@ const estilos = StyleSheet.create({
     fontSize: 16,
     color: cores.textoFraco,
   },
+
+  secao: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: cores.texto,
+  },
+
 });

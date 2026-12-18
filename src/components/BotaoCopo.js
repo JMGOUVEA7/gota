@@ -1,12 +1,9 @@
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { cores } from '../tema';
 
-export default function BotaoCopo({ml}) {
+export default function BotaoCopo({ ml, aoAdicionar }) {
   return (
-    <Pressable
-      style={estilos.botao}
-      onPress={() => console.log(`Copo de ${ml} ml`)}
-    >
+    <Pressable style={estilos.botao} onPress={() => aoAdicionar(ml)}>
       <Text style={estilos.texto}>+{ml} ml</Text>
     </Pressable>
   );

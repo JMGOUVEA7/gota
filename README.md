@@ -1,7 +1,6 @@
 # Gota
 
-> **Etapa 3 (E31):** troque este parágrafo por duas ou três frases suas: o que o app mostra
-> e o que a pessoa consegue fazer nele.
+O Gota ajuda a acompanhar o consumo diário de água. A tela mostra a meta de 2000 ml, o total consumido e os registros do dia. A pessoa pode adicionar copos de 200, 300 ou 500 ml e remover um registro para atualizar o total.
 
 ## Como rodar
 
@@ -15,15 +14,13 @@ O celular e o computador precisam estar no mesmo Wi-Fi. Se a rede não deixar, u
 
 ## Prints
 
-> **Etapa 3 (E31):** tire dois prints do app no celular, um com a lista vazia e um com três
-> copos registrados. Salve no computador como `docs/vazio.png` e `docs/com-registros.png`
-> e troque este parágrafo por estas duas linhas:
-> `![Gota com a lista vazia](docs/vazio.png)`
-> `![Gota com três copos registrados](docs/com-registros.png)`
+![Gota com a lista vazia](docs/vazio.jpeg)
+
+![Gota com três copos registrados](docs/com-registros.jpeg)
 
 ## Feito por
 
-> **Etapa 3 (E31):** o seu nome e o link do seu GitHub.
+[JMGOUVEA7](https://github.com/JMGOUVEA7)
 
 ---
 
