@@ -14,7 +14,7 @@ export default function App() {
     <Tela>
       <View>
         <Text>Gota</Text>
-        <Text>Fala meu cria</Text>
+        <Text>Olá, Ana! Bora beber água hoje?</Text>
       </View>
 
       <View> 
